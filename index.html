@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profix - AC & Home Appliances Repair | Fast Reliable Service</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #ffd700;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #ffd700;
+        }
+
+        .cta-btn {
+            background: #ffd700;
+            color: #1e3c72;
+            padding: 10px 25px;
+            border: none;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            transition: transform 0.3s;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%231e3c72" width="1200" height="600"/><circle fill="%232a5298" opacity="0.3" cx="200" cy="150" r="100"/><circle fill="%23ffd700" opacity="0.2" cx="900" cy="300" r="80"/><rect fill="%23334455" opacity="0.4" x="400" y="400" width="200" height="100"/></svg>');
+            background-size: cover;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: white;
+            margin-top: 70px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+        }
+
+        /* Services */
+        .services {
+            padding: 80px 0;
+            background: #f8f9fa;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #1e3c72;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Booking Form */
+        .booking {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+        }
+
+        .booking-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: rgba(255,255,255,0.1);
+            padding: 2.5rem;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            background: rgba(255,255,255,0.9);
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: #ffd700;
+            color: #1e3c72;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: #ffed4a;
+            transform: translateY(-2px);
+        }
+
+        .success-message,
+        .error-message {
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            display: none;
+            text-align: center;
+        }
+
+        .success-message {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .error-message {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        /* Contact */
+        .contact {
+            padding: 80px 0;
+            background: #f8f9fa;
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .contact-item {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .contact-number {
+            font-size: 2rem;
+            color: #1e3c72;
+            font-weight: bold;
+            display: block;
+            text-decoration: none;
+        }
+
+        /* Footer */
+        footer {
+            background: #1e3c72;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+
+        /* WhatsApp Button */
+        .whatsapp-float {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 40px;
+            right: 40px;
+            background-color: #25d366;
+            color: #FFF;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 2px 2px 3px #999;
+            z-index: 100;
+            animation: whatsapp-bounce 2s infinite;
+        }
+
+        .whatsapp-float:hover {
+            text-decoration: none;
+            color: #FFF;
+            background-color: #1ebe57;
+        }
+
+        @keyframes whatsapp-bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-10px);
+            }
+            60% {
+                transform: translateY(-5px);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="container">
+            <div class="logo">Pro<span>fix</span></div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#booking">Book Now</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <a href="tel:9518164063" class="cta-btn">Call Now</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <h1>Profix AC & Appliances Repair</h1>
+            <p>Fast • Reliable • Affordable Service at Your Doorstep</p>
+            <a href="#booking" class="cta-btn" style="font-size: 1.2rem; padding: 15px 40px;">Book Service Now</a>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="services">
+        <div class="container">
+            <h2 class="section-title">Our Services</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">❄️</div>
+                    <h3>AC Repair</h3>
+                    <p>Window AC, Split AC, Cassette AC repair & maintenance</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🧊</div>
+                    <h3>Refrigerator Repair</h3>
+                    <p>Single door, Double door, Side-by-side fridge repair</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🚿</div>
+                    <h3>Washing Machine</h3>
+                    <p>Fully automatic, Semi-automatic, Top & front load repair</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🔌</div>
+                    <h3>Microwave & Other Appliances</h3>
+                    <p>Microwave, TV, Water purifier, Chimney repair</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Form -->
+    <section id="booking" class="booking">
+        <div class="container">
+            <h2 class="section-title" style="color: white;">Book Service Now</h2>
+            <form id="bookingForm" class="booking-form">
+                <div class="success-message" id="successMsg">
+                    ✅ Service booked successfully! We'll call you shortly.
+                </div>
+                <div class="error-message" id="errorMsg">
+                    ❌ Please fill all fields correctly.
+                </div>
+                
+                <div class="form-group">
+                    <label>Name *</label>
+                    <input type="text" id="name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Phone *</label>
+                    <input type="tel" id="phone" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Appliance Type *</label>
+                    <select id="appliance" required>
+                        <option value="">Select Appliance</option>
+                        <option value="AC">AC (Window/Split)</option>
+                        <option value="Refrigerator">Refrigerator</option>
+                        <option value="Washing Machine">Washing Machine</option>
+                        <option value="Microwave">Microwave</option>
+                        <option value="Other">Other Appliances</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>Problem Description</label>
+                    <textarea rows="4" id="problem" placeholder="Describe the issue..."></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label>Preferred Time Slot</label>
+                    <select id="timeslot">
+                        <option value="morning">9 AM - 12 PM</option>
+                        <option value="afternoon">1 PM - 5 PM</option>
+                        <option value="evening">6 PM - 9 PM</option>
+                    </select>
+                </div>
+                
+                <button type="submit" class="submit-btn">Book Service Now</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">Contact Us</h2>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <h3>📞 Call Us</h3>
+                    <a href="tel:9518164063" class="contact-number">9518164063</a>
+                </div>
+                <div class="contact-item">
+                    <h3>💬 WhatsApp</h3>
+                    <a href="https://wa.me/919518164063" class="contact-number">9518164063</a>
+                </div>
+                <div class="contact-item">
+                    <h3>🚚 Service Area</h3>
+                    <p>Your City & Nearby Areas<br>Doorstep Service Available</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Profix AC & Home Appliances Repair. All rights reserved. | Fast Doorstep Service</p>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/919518164063?text=Hi%20Profix%2C%20I%20need%20appliance%20repair%20service" class="whatsapp-float" target="_blank">
+        💬
+    </a>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Booking Form Submission with SMS Notification
+        document.getElementById('bookingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = {
+                name: document.getElementById('name').value,
+                phone: document.getElementById('phone').value,
+                appliance: document.getElementById('appliance').value,
+                problem: document.getElementById('problem').value,
+                timeslot: document.getElementById('timeslot').value,
+                timestamp: new Date().toLocaleString()
+            };
+
+            // Show success message immediately
+            document.getElementById('successMsg').style.display = 'block';
+            document.getElementById('errorMsg').style.display = 'none';
+            this.reset();
+
+            // Send WhatsApp notification to your number
+            const businessNumber = '9518164063';
+            const message = `🚨 *NEW SERVICE BOOKING* 🚨%0A%0A👤 *Name:* ${formData.name}%0A📱 *Phone:* ${formData.phone}%0A🔧 *Appliance:* ${formData.appliance}%0A⚠️ *Problem:* ${formData.problem || 'Not specified'}%0A⏰ *Time Slot:* ${formData.timeslot}%0A📅 *Booked:* ${formData.timestamp}`;
+            
+            const whatsappURL = `https://wa.me/91${businessNumber}?text=${message}`;
+            window.open(whatsappURL, '_blank');
+
+            // Optional: Send to your email (replace with your email)
+            // Email.send({
+            //     Host: "smtp.your-email.com",
+            //     Username: "your-email",
+            //     Password: "your-password",
+            //     To: 'your-email@gmail.com',
+            //     From: "website@profik.com",
+            //     Subject: "New Service Booking",
+            //     Body: JSON.stringify(formData, null, 2)
+            // }).then(() => console.log('Email sent'));
+        });
+
+        // Auto-hide success message after 5 seconds
+        setTimeout(() => {
+            document.getElementById('successMsg').style.display = 'none';
+        }, 5000);
+    </script>
+</body>
+</html>
